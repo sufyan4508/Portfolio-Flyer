@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Sufyan — Available for Hire</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link
+        href="https://googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #12141C;
+            --navy-2: #1B1E2A;
+            --blush: #F7EEEA;
+            --blush-2: #F1E4DE;
+            --coral: #E8815F;
+            --rose: #C9576B;
+            --warm-white: #F5F1EC;
+            --ink: #1B1D29;
+            --grey: #8B8D98;
+            --line: rgba(232, 129, 95, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #E8DCD5;
+            /* Body ka color thora dark kar diya taake poster ki boundary saaf nazar aaye */
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Is se poster top se start hoga aur extra neeche stretch nahi karega */
+            overflow-y: auto;
+        }
+
+        .poster {
+            width: 1080px;
+            background: var(--blush);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: fit-content;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            background: var(--navy);
+            position: relative;
+            min-height: 340px;
+        }
+
+        .header-photo {
+            width: 340px;
+            min-width: 340px;
+            background: radial-gradient(circle at top left, #1f2335, #12141c);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid rgba(232, 129, 95, 0.4);
+        }
+
+        .terminal-avatar {
+            width: 250px;
+            height: 240px;
+            border-radius: 12px;
+            background: rgba(27, 30, 42, 0.85);
+            backdrop-filter: blur(10px);
+            /* Premium glass effect */
+            border: 1px solid rgba(232, 129, 95, 0.3);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(232, 129, 95, 0.15);
+            /* Soft outer glow */
+            overflow: hidden;
+        }
+
+        .terminal-bar {
+            height: 32px;
+            background: #161822;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .terminal-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #565f89;
+            margin-left: auto;
+            letter-spacing: 0.5px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .dot.r {
+            background: #ff5f56;
+            box-shadow: 0 0 8px #ff5f56;
+        }
+
+        .dot.y {
+            background: #ffbd2e;
+            box-shadow: 0 0 8px #ffbd2e;
+        }
+
+        .dot.g {
+            background: #27c93f;
+            box-shadow: 0 0 8px #27c93f;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #9ece6a;
+            /* Clean tech green */
+            line-height: 1.5;
+        }
+
+        .terminal-body .muted {
+            color: #444b6a;
+        }
+
+        .terminal-body .white {
+            color: #c0caf5;
+            font-weight: 500;
+        }
+
+        .terminal-body .pink {
+            color: #ff9e64;
+            /* Vibrant coding tone */
+            font-weight: 600;
+            padding-left: 12px;
+            margin-top: 2px;
+        }
+
+        .line-space {
+            height: 10px;
+        }
+
+        .status-glow {
+            color: #73daca;
+            font-weight: 600;
+            padding-left: 12px;
+            margin-top: 2px;
+            text-shadow: 0 0 10px rgba(115, 218, 202, 0.4);
+            /* Neon cyber glow */
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: #ff9e64;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1s steps(1) infinite;
+            box-shadow: 0 0 8px #ff9e64;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .header-text {
+            flex: 1;
+            background: var(--blush);
+            padding: 45px 240px 35px 48px;
+            position: relative;
+            clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+        }
+
+
+        /* ===== HIGH-CONVERSION IMAGE FRAME ===== */
+        .profile-frame-container {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 250px;
+            height: 250px;
+            border-radius: 16px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--rose), var(--coral));
+            box-shadow: 0 15px 30px rgba(201, 87, 107, 0.3);
+            z-index: 10;
+        }
+
+        .profile-frame-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--navy-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-frame-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-script {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: var(--rose);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .kicker {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            letter-spacing: 6px;
+            font-size: 18px;
+            color: var(--rose);
+        }
+
+        .hero {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 54px;
+            line-height: 0.98;
+            color: var(--ink);
+            margin-top: 4px;
+        }
+
+        .hero .accent {
+            color: var(--coral);
+        }
+
+        .role-badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 9px 22px;
+            background: var(--navy);
+            color: var(--warm-white);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .role-badge .bracket {
+            color: var(--coral);
+        }
+
+        .tagline {
+            margin-top: 14px;
+            font-size: 15.5px;
+            color: var(--ink);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .tagline b {
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        .pills-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1.5px solid var(--rose);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--rose);
+            background: rgba(201, 87, 107, 0.06);
+        }
+
+        /* ===== NAME BANNER ===== */
+        .name-banner {
+            background: linear-gradient(90deg, var(--rose) 0%, var(--coral) 100%);
+            text-align: center;
+            padding: 22px 20px 24px;
+            position: relative;
+        }
+
+        .name-banner .name {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 52px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .name-banner .status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+            opacity: 0.95;
+        }
+
+        .name-banner .status .sep {
+            margin: 0 8px;
+            opacity: 0.6;
+        }
+
+        /* ===== MAIN BODY LAYOUT GRID ===== */
+        .body-grid {
+            display: flex;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 340px;
+            min-width: 340px;
+            background: var(--navy);
+            padding: 38px 30px;
+            position: relative;
+        }
+
+        .main {
+            flex: 1;
+            background: var(--blush);
+            padding: 38px 44px 35px;
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .sec-head.first {
+            margin-top: 0;
+        }
+
+        .sec-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--navy);
+            flex-shrink: 0;
+        }
+
+        .sidebar .sec-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--warm-white);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .main .sec-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--ink);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .skills-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .skills-list li {
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            color: var(--warm-white);
+            padding: 7px 0 7px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .skills-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .soft-skills {
+            font-size: 13px;
+            color: var(--warm-white);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .soft-skills b {
+            color: var(--coral);
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 12.5px;
+            color: var(--warm-white);
+            margin-bottom: 14px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .contact-list li a {
+            color: var(--warm-white);
+            text-decoration: none;
+        }
+
+        .contact-list li a:hover {
+            color: var(--coral);
+        }
+
+        .contact-list .ic {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(232, 129, 95, 0.15);
+            border: 1px solid var(--coral);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--coral);
+            margin-top: 1px;
+        }
+
+        /* Work Experience Card Style */
+        .exp-item {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed rgba(27, 29, 41, 0.15);
+        }
+
+        .exp-item:last-child {
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+
+        .exp-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .exp-title {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--ink);
+        }
+
+        .exp-title .co {
+            color: var(--rose);
+            font-weight: 600;
+        }
+
+        .exp-item ul {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .exp-item ul li {
+            font-size: 13.5px;
+            color: #3A3D4A;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .exp-item ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+        }
+
+        /* Featured Capstone Project Box */
+        .project-card {
+            margin-top: 10px;
+            background: var(--navy);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(18, 20, 28, 0.25);
+            border: 1px solid rgba(232, 129, 95, 0.25);
+        }
+
+        .project-topbar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background: #1B1E2A;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .project-topbar .fname {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--grey);
+        }
+
+        .project-body {
+            padding: 22px;
+        }
+
+        .project-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .project-name .prompt {
+            color: var(--coral);
+        }
+
+        .project-sub {
+            font-size: 12.5px;
+            color: var(--coral);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .tech-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #F5F1EC;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 4px 12px;
+            border-radius: 5px;
+        }
+
+        .project-specs {
+            margin-top: 16px;
+            list-style: none;
+        }
+
+        .project-specs li {
+            font-size: 13px;
+            color: #D7D9E0;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .project-specs li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8EE6B0;
+            font-size: 12px;
+        }
+
+        .project-link {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--navy);
+            background: var(--coral);
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .project-link:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Lower Cards Grid */
+        .two-col {
+            display: flex;
+            gap: 15px;
+            /* Gap thora kam kiya taake teeno fit hon */
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .card {
+            flex: 1;
+            background: var(--blush-2);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(27, 29, 41, 0.08);
+        }
+
+        .card .sec-head {
+            margin-bottom: 14px;
+        }
+
+        .card .sec-title {
+            font-size: 15px;
+        }
+
+        .card .sec-icon {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+        }
+
+        .edu-item {
+            margin-bottom: 12px;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-item .deg {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .edu-item .school {
+            font-size: 12px;
+            color: var(--grey);
+            margin-top: 2px;
+        }
+
+        .cert-item {
+            font-size: 12.5px;
+            color: var(--ink);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .cert-item::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+            font-size: 10px;
+            top: 3px;
+        }
+
+        .cert-note {
+            font-family: 'Caveat', cursive;
+            font-size: 17px;
+            color: var(--rose);
+            margin-top: 10px;
+        }
+
+        /* ===== FOOTER CSS (Image ke baad ka bacha hua style) ===== */
+        .footer {
+            background: var(--navy);
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .footer .script {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: var(--coral);
+            margin-bottom: 12px;
+        }
+
+        .footer .cta {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            color: #fff;
+            line-height: 1.35;
+        }
+
+        .footer .cta .accent {
+            color: var(--coral);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="poster">
+        <!-- ===== HEADER SECTION ===== -->
+        <div class="header">
+            <div class="header-photo">
+                <!-- Futuristic Glassmorphic Terminal Window -->
+                <div class="terminal-avatar">
+                    <div class="terminal-bar">
+                        <span class="dot r"></span>
+                        <span class="dot y"></span>
+                        <span class="dot g"></span>
+                        <span class="terminal-title">bash — abu_sufyan</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div><span class="muted">$</span> <span class="white">whoami</span></div>
+                        <div class="pink">abu_sufyan</div>
+                        <div class="line-space"></div>
+                        <div><span class="muted">$</span> <span class="white">role</span></div>
+                        <div class="pink">MERN Stack Dev</div>
+                        <div class="line-space"></div>
+                        <div><span class="muted">$</span> <span class="white">status</span></div>
+                        <div class="status-glow">available <span class="cursor"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Top Right Profile Frame -->
+            <div class="profile-frame-container">
+                <div class="profile-frame-inner">
+                    <!-- Local file path configured for browser security standard -->
+                    <img src="file:///E:/Documents/best%20pic/web+profile+pic.jpg" alt="Abu Sufyan">
+                </div>
+            </div>
+
+            <div class="header-text">
+                <div class="header-script">✦ Let's build something amazing</div>
+                <div class="kicker">I'M</div>
+                <div class="hero">AVAILABLE<br>FOR <span class="accent">HIRE!</span></div>
+                <div class="role-badge"><span class="bracket">&lt;</span>FULL STACK / MERN STACK DEVELOPER<span
+                        class="bracket">/&gt;</span></div>
+                <div class="tagline"><b>Passionate</b> • <b>Dedicated</b> • <b>Problem Solver</b></div>
+                <div class="pills-row">
+                    <div class="pill">⏱ FULL-TIME</div>
+                    <div class="pill">💻 FREELANCE</div>
+                    <div class="pill">🌐 REMOTE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== NAME & STATUS BANNER ===== -->
+        <div class="name-banner">
+            <div class="name">Abu Sufyan</div>
+            <div class="status">MERN STACK DEVELOPER <span class="sep">|</span> FRESH IT GRADUATE <span
+                    class="sep">|</span>
+                NUML 2022–2026</div>
+        </div>
+
+        <!-- ===== TWO-COLUMN CONTENT GRID ===== -->
+        <div class="body-grid">
+
+            <!-- LEFT SIDEBAR -->
+            <div class="sidebar">
+                <div class="sec-head first">
+                    <div class="sec-icon">⚙</div>
+                    <div class="sec-title">Skills & Tools</div>
+                </div>
+                <ul class="skills-list">
+                    <li>Full Stack Web Development</li>
+                    <li>React.js / Next.js</li>
+                    <li>Node.js / Express.js</li>
+                    <li>MongoDB / PostgreSQL</li>
+                    <li>Tailwind CSS / HTML5</li>
+                    <li>Firebase / Supabase</li>
+                    <li>Git/GitHub & Docker/Jira</li>
+                    <li>Vercel / Railway</li>
+                    <li>AI API Integration</li>
+                </ul>
+
+                <div class="sec-head">
+                    <div class="sec-icon">🧠</div>
+                    <div class="sec-title">Soft Skills</div>
+                </div>
+                <div class="soft-skills"
+                    style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; margin-top: 10px;">
+                    <!-- First Row -->
+                    <div style="display: flex; gap: 15px; justify-content: center; font-size: 13.5px;">
+                        <span>• <b>Quick Learner</b></span>
+                        <span>• <b>Problem Solving</b></span>
+                    </div>
+                    <!-- Second Row -->
+                    <div style="display: flex; gap: 15px; justify-content: center; font-size: 13.5px;">
+                        <span>• <b>Leadership</b></span>
+                        <span>• <b>Effective Communication</b></span>
+                    </div>
+                </div>
+
+                <div class="sec-head">
+                    <div class="sec-icon">✉</div>
+                    <div class="sec-title">Contact Me</div>
+                </div>
+                <ul class="contact-list">
+                    <li><span class="ic">📍</span> Faisalabad, Pakistan</li>
+                    <li><span class="ic">📱</span> +92 342 7712630</li>
+                    <li><span class="ic">📧</span> <a href="mailto:abu.sufyan.tech630@gmail.com">Email:
+                            abu.sufyan.tech630@gmail.com</a></li>
+                    <li><span class="ic">🌐</span> <a href="https://as-dev-portfolioo.vercel.app/"
+                            target="_blank">Portfolio: https://as-dev-portfolioo.vercel.app/</a></li>
+                    <li><span class="ic">🔗</span> <a href="https://www.linkedin.com/in/sufyan08/"
+                            target="_blank">LinkedIn:
+                            https://www.linkedin.com/in/sufyan08/</a>
+                    </li>
+                    <li><span class="ic">🐙</span> <a href="https://github.com/sufyan08" target="_blank">GitHub:
+                            https://github.com/sufyan08</a></li>
+                </ul>
+                <!-- ===== LANGUAGES SECTION ===== -->
+                <div class="sec-head" style="margin-top:35px;">
+                    <div class="sec-icon">🗣</div>
+                    <div class="sec-title">Languages</div>
+                </div>
+                <ul class="contact-list" style="list-style:none; padding-left:0;">
+                    <li style="margin-bottom:10px; font-size:13.5px;"><span class="ic" style="font-size:10px;">✔</span>
+                        <b>Urdu</b> <span style="color:var(--grey); font-size:11.5px; margin-left:5px;">(Native)</span>
+                    </li>
+                    <li style="margin-bottom:10px; font-size:13.5px;"><span class="ic" style="font-size:10px;">✔</span>
+                        <b>Punjabi</b> <span
+                            style="color:var(--grey); font-size:11.5px; margin-left:5px;">(Native)</span>
+                    </li>
+                    <li style="margin-bottom:10px; font-size:13.5px;"><span class="ic" style="font-size:10px;">✔</span>
+                        <b>English</b> <span
+                            style="color:var(--grey); font-size:11.5px; margin-left:5px;">(Professional)</span>
+                    </li>
+                    <li style="margin-bottom:10px; font-size:13.5px;"><span class="ic" style="font-size:10px;">✔</span>
+                        <b>Chinese</b> <span
+                            style="color:var(--grey); font-size:11.5px; margin-left:5px;">(Basic)</span>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- RIGHT MAIN CONTENT -->
+            <div class="main">
+                <div class="sec-head first">
+                    <div class="sec-icon">💼</div>
+                    <div class="sec-title">Work Experience</div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-top">
+                        <div class="exp-title">MERN Stack Developer <span class="co">| IT Globe Center (Remote)</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Developed scalable MERN web applications</li>
+                        <li>Optimized performance & integrated APIs</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-top">
+                        <div class="exp-title">Full Stack Developer <span class="co">| Nexa Gen Solution</span></div>
+                    </div>
+                    <ul>
+                        <li>Built web apps with REST APIs & authentication</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-top">
+                        <div class="exp-title">Web Developer Intern <span class="co">| Tech-Hub</span></div>
+                    </div>
+                    <ul>
+                        <li>Worked on responsive, database-driven sites</li>
+                    </ul>
+                </div>
+
+                <!-- FYP Highlight Box -->
+                <div class="sec-head" style="margin-top:25px;">
+                    <div class="sec-icon">&lt;/&gt;</div>
+                    <div class="sec-title">Featured Project — Final Year Project</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-topbar">
+                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                        <span class="fname">echo-frame-plus.vercel.app</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-name"><span class="prompt">&gt;</span> ECHO-FRAME+</div>
+                        <div class="project-sub">AI VOICE ASSISTANT</div>
+                        <div class="project-tech">
+                            <span class="tech-chip">React.js</span>
+                            <span class="tech-chip">Node.js</span>
+                            <span class="tech-chip">MySQL</span>
+                            <span class="tech-chip">AI APIs</span>
+                        </div>
+                        <ul class="project-specs">
+                            <li>Voice Transcription</li>
+                            <li>Smart Summarization</li>
+                            <li>Semantic Search</li>
+                        </ul>
+                        <a href="https://echo-frame-plus.vercel.app" class="project-link" target="_blank">🔗 Project:
+                            https://echo-frame-plus.vercel.app</a>
+                    </div>
+                </div>
+
+                <!-- Info Cards Row -->
+                <div class="two-col">
+                    <!-- Card 1 -->
+                    <div class="card">
+                        <div class="sec-head">
+                            <div class="sec-icon">🎓</div>
+                            <div class="sec-title">Education</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="deg">BS Information Technology (2022–2026)</div>
+                            <div class="school">National University of Modern Languages (NUML)</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="deg">Intermediate — Pre-Engineering (2019–2021)</div>
+                            <div class="school">Govt. Post Graduate College of Science, Faisalabad</div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <div class="sec-head">
+                            <div class="sec-icon">🎯</div>
+                            <div class="sec-title">Areas of Interest</div>
+                        </div>
+                        <ul class="project-specs" style="list-style: none; padding-left: 0; margin-top: 10px;">
+                            <li
+                                style="font-size: 13px; color: var(--ink); padding-left: 18px; position: relative; margin-bottom: 6px;">
+                                <span style="position: absolute; left: 0; color: var(--coral);">✓</span>
+                                <b>Full Stack Web Development</b>
+                            </li>
+                            <li
+                                style="font-size: 13px; color: var(--ink); padding-left: 18px; position: relative; margin-bottom: 6px;">
+                                <span style="position: absolute; left: 0; color: var(--coral);">✓</span>
+                                <b>AI-Integrated Web Applications</b>
+                            </li>
+                            <li
+                                style="font-size: 13px; color: var(--ink); padding-left: 18px; position: relative; margin-bottom: 6px;">
+                                <span style="position: absolute; left: 0; color: var(--coral);">✓</span>
+                                <b>Modern Web Technologies ✨</b>
+                            </li>
+                            <li
+                                style="font-size: 13px; color: var(--ink); padding-left: 18px; position: relative; margin-bottom: 6px;">
+                                <span style="position: absolute; left: 0; color: var(--coral);">✓</span>
+                                <b>UI / UX Design ✨</b>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- Card 3 (Fixed missing '<' bracket) -->
+                    <div class="card">
+                        <div class="sec-head">
+                            <div class="sec-icon">🏆</div>
+                            <div class="sec-title">Currently Building</div>
+                        </div>
+                        <div class="cert-item">Portfolio & production-ready projects</div>
+                        <div class="cert-item">Open source contributions</div>
+                        <div class="cert-note">Clean code, on-time delivery ✨</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== FOOTER SECTION ===== -->
+        <div class="footer">
+            <div class="script">✦ Always learning. Always building. ✦</div>
+            <div class="cta">LOOKING FOR A DEDICATED DEVELOPER? <span class="accent">LET'S WORK TOGETHER!</span> 🤝
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
